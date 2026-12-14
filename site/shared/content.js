@@ -30,7 +30,7 @@ window.PORTFOLIO = {
   spotlight: ["AWS", "Docker", "Kubernetes", "Bitbucket", "CrewAI", "Agentic AI", "Azure", "LangChain", "FastAPI", "Python"],
   experience: [
     {
-      role: "AI Engineer", org: "Approlabs", period: "June 2025 - Present",
+      role: "AI Engineer (joined as AI Intern)", org: "Approlabs", period: "June 2025 - Present",
       points: [
         "Own the full lifecycle of AI applications: requirements, data pipelines, LLM integration, APIs, containerization, deployment and monitoring.",
         "Build production RAG pipelines (ingestion, chunking, embeddings, vector retrieval, grounded answers) with 95%+ accuracy, cutting manual search from 3-4 hours to about 30 minutes.",
