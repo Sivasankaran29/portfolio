@@ -1,0 +1,9 @@
+services:
+  portfolio:
+    build: .
+    image: portfolio:latest
+    environment:
+      THEME: ${THEME:-aurora}   # aurora
+    ports:
+      - "8080:8080"
+    restart: unless-stopped

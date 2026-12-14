@@ -1,0 +1,86 @@
+# Bitbucket Pipelines: build once, deploy to AWS (EKS), Azure (AKS) or on-prem.
+# Repository variables to set: AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_DEFAULT_REGION,
+# ECR_REGISTRY (e.g. 123456789012.dkr.ecr.ap-south-1.amazonaws.com), EKS_CLUSTER,
+# or for Azure: AZURE_SP_ID, AZURE_SP_SECRET, AZURE_TENANT, ACR_NAME, AKS_RG, AKS_NAME,
+# or for on-prem: REGISTRY_URL, REGISTRY_USER, REGISTRY_PASS, KUBE_CONFIG_B64.
+image: atlassian/default-image:4
+
+definitions:
+  steps:
+    - step: &validate
+        name: Validate
+        script:
+          - test -f site/shared/content.js
+          - for t in aurora; do test -f site/$t/index.html; done
+          - echo "static checks passed"
+    - step: &build
+        name: Build image
+        services: [docker]
+        script:
+          - export TAG=${BITBUCKET_COMMIT:0:8}
+          - docker build -t portfolio:$TAG .
+          - docker save portfolio:$TAG -o image.tar
+        artifacts: [image.tar]
+
+pipelines:
+  default:
+    - step: *validate
+    - step: *build
+  branches:
+    main:
+      - step: *validate
+      - step: *build
+      - step:
+          name: Push to registry and deploy (AWS ECR + EKS)
+          deployment: production
+          services: [docker]
+          script:
+            - export TAG=${BITBUCKET_COMMIT:0:8}
+            - docker load -i image.tar
+            - pipe: atlassian/aws-ecr-push-image:2.4.0
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                IMAGE_NAME: portfolio
+                TAGS: $TAG latest
+            - pipe: atlassian/aws-eks-kubectl-run:2.2.0
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                CLUSTER_NAME: $EKS_CLUSTER
+                KUBECTL_COMMAND: apply
+                RESOURCE_PATH: k8s/
+                KUBECTL_ARGS: ['--dry-run=none']
+  custom:
+    deploy-azure-aks:
+      - step: *build
+      - step:
+          name: Push to ACR and deploy (Azure AKS)
+          services: [docker]
+          script:
+            - export TAG=${BITBUCKET_COMMIT:0:8}
+            - docker load -i image.tar
+            - docker login $ACR_NAME.azurecr.io -u $AZURE_SP_ID -p $AZURE_SP_SECRET
+            - docker tag portfolio:$TAG $ACR_NAME.azurecr.io/portfolio:$TAG
+            - docker push $ACR_NAME.azurecr.io/portfolio:$TAG
+            - curl -sL https://aka.ms/InstallAzureCLIDeb | bash
+            - az login --service-principal -u $AZURE_SP_ID -p $AZURE_SP_SECRET --tenant $AZURE_TENANT
+            - az aks get-credentials -g $AKS_RG -n $AKS_NAME
+            - sed -i "s#REGISTRY/portfolio:TAG#$ACR_NAME.azurecr.io/portfolio:$TAG#" k8s/deployment.yaml
+            - kubectl apply -f k8s/
+    deploy-onprem:
+      - step: *build
+      - step:
+          name: Push to private registry and deploy (on-premise Kubernetes)
+          services: [docker]
+          script:
+            - export TAG=${BITBUCKET_COMMIT:0:8}
+            - docker load -i image.tar
+            - docker login $REGISTRY_URL -u $REGISTRY_USER -p $REGISTRY_PASS
+            - docker tag portfolio:$TAG $REGISTRY_URL/portfolio:$TAG
+            - docker push $REGISTRY_URL/portfolio:$TAG
+            - mkdir -p ~/.kube && echo "$KUBE_CONFIG_B64" | base64 -d > ~/.kube/config
+            - sed -i "s#REGISTRY/portfolio:TAG#$REGISTRY_URL/portfolio:$TAG#" k8s/deployment.yaml
+            - kubectl apply -f k8s/

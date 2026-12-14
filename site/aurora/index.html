@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sivasankaran K | AI Engineer</title>
+<meta name="description" content="AI Engineer building RAG, agentic AI and document-intelligence systems, deployed on AWS, Azure, Kubernetes or on-premise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+<div class="progress" id="progress"></div>
+
+<header class="top">
+  <a class="mark" href="#home"><span data-bind="name"></span><span>.</span></a>
+  <nav id="nav">
+    <a href="#home">Home</a><a href="#expertise">Expertise</a><a href="#cases">Case studies</a><a href="#projects">Projects</a><a href="#deploy">Deploy</a><a href="#experience">Experience</a>
+  </nav>
+  <a class="pill" href="#contact">Hire me</a>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="hero-l">
+    <p class="badge"><i></i> Available for AI Engineer roles</p>
+    <p class="fullname" data-bind="name"></p>
+    <h1>AI that is <em>grounded</em>,<br>agentic, and <em>deployable</em> anywhere.</h1>
+    <p class="lead" data-bind="tagline"></p>
+    <p class="typed-line"><span class="role-lbl">Currently:</span> <b id="typed"></b><span class="caret"></span></p>
+    <div class="cta"><a class="btn primary" href="#cases">Explore case studies</a><a class="btn" id="resumeBtn" download>Download resume</a></div>
+  </div>
+  <div class="hero-r">
+    <div class="agent-card">
+      <p class="ac-title">Agent crew · live view</p>
+      <svg viewBox="0 0 420 330" class="graph" aria-hidden="true">
+        <defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#ff7ab0"/></linearGradient></defs>
+        <g class="links" stroke="url(#gl)" stroke-width="2" fill="none" opacity=".55">
+          <path id="p1" d="M60 165 C120 165 120 70 190 70"/><path id="p2" d="M60 165 C120 165 120 260 190 260"/>
+          <path id="p3" d="M190 70 C260 70 260 165 330 165"/><path id="p4" d="M190 260 C260 260 260 165 330 165"/>
+        </g>
+        <g class="packets"><circle r="5" fill="#7c5cff" opacity="0"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="2.4s" begin="0s" repeatCount="indefinite"/></circle><circle r="5" fill="#ff7ab0" opacity="0"><animateMotion dur="2.4s" begin=".6s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="2.4s" begin=".6s" repeatCount="indefinite"/></circle><circle r="5" fill="#7c5cff" opacity="0"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="2.4s" begin="1.2s" repeatCount="indefinite"/></circle><circle r="5" fill="#ff7ab0" opacity="0"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="2.4s" begin="1.8s" repeatCount="indefinite"/></circle></g>
+        <g class="nodes" font-size="12" font-weight="600" text-anchor="middle">
+          <g><circle cx="60" cy="165" r="34" fill="#fff" stroke="#7c5cff" stroke-width="2"/><text x="60" y="169" fill="#2b2250">Router</text></g>
+          <g><circle cx="190" cy="70" r="38" fill="#fff" stroke="#22b8cf" stroke-width="2"/><text x="190" y="74" fill="#0d4a55">Retriever</text></g>
+          <g><circle cx="190" cy="260" r="38" fill="#fff" stroke="#ff7ab0" stroke-width="2"/><text x="190" y="264" fill="#6a1b3d">Safety</text></g>
+          <g><circle cx="335" cy="165" r="40" fill="#2b2250"/><text x="335" y="169" fill="#fff">Writer</text></g>
+        </g>
+      </svg>
+      <div class="ac-foot"><span>cited answer</span><span>·</span><span>human escalation if unsure</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-row"><div class="stats" id="stats"></div></section>
+
+<div class="ticker" aria-hidden="true"><div class="tk" id="ticker"></div></div>
+
+<section id="about" class="sec narrow">
+  <p class="eyebrow">About</p>
+  <h2>I build AI you can <em>trust</em> and <em>ship</em>.</h2>
+  <div class="about" data-bind="about"></div>
+</section>
+
+<section id="expertise" class="sec">
+  <p class="eyebrow">Expertise</p><h2>The full stack of an AI engineer</h2>
+  <div class="bento" id="expertiseGrid"></div>
+</section>
+
+<section id="cases" class="sec">
+  <p class="eyebrow">Case studies</p><h2>Problem. Architecture. Outcome.</h2>
+  <p class="sub">Tap a row to open it. <b>Delivered</b> work shipped at work; <b>Architecture study</b> is how I would design it.</p>
+  <div class="acc" id="caseAcc"></div>
+</section>
+
+<section id="projects" class="sec">
+  <p class="eyebrow">Projects</p><h2>Selected work on GitHub</h2>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="projectGrid"></div>
+</section>
+
+<section id="deploy" class="sec">
+  <p class="eyebrow">Deployment</p><h2>Cloud or on-premise, same container.</h2>
+  <p class="sub">Bitbucket → Docker → registry → Kubernetes, on AWS, Azure or your own data centre.</p>
+  <div id="deployFlow"></div>
+</section>
+
+<section id="experience" class="sec">
+  <p class="eyebrow">Experience</p><h2>Work &amp; education</h2>
+  <div class="timeline" id="timeline"></div>
+  <div class="grid edu-grid" id="edu"></div>
+</section>
+
+<section id="contact" class="sec cta-block">
+  <h2>Let's build something <em>grounded</em>.</h2>
+  <p class="sub">Based in <span data-bind="location"></span>. Open to AI Engineer roles and collaborations.</p>
+  <div class="cta center" id="contactBtns"></div>
+</section>
+</main>
+
+<footer class="foot">© <span data-bind="year"></span> <span data-bind="name"></span> · Designed and built with HTML, CSS and JS</footer>
+
+<script src="../shared/content.js"></script>
+<script src="../shared/render.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
